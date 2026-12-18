@@ -1,0 +1,60 @@
+<view class="page">
+    <!-- 顶部 -->
+    <view class="masthead">
+        <view class="kicker-row"><text class="kicker">关于 · 数据说明</text><text wx:if="{{sourceLabel}}" class="source-badge">{{sourceLabel}}</text></view>
+        <text class="title">我的</text>
+        <text class="subtitle">一升油里的构成，以及三类结果的可信度。</text>
+    </view>
+
+    <!-- 账号：登录后可跨设备同步车辆档案 -->
+    <view class="block account-block">
+        <view wx:if="{{signedIn}}" class="account-row">
+            <view class="account-info">
+                <text class="account-name">{{userName}}</text>
+                <text class="account-desc">车辆档案已开启跨设备同步</text>
+            </view>
+            <text class="account-action" bindtap="onLogout">退出</text>
+        </view>
+        <view wx:else class="account-row">
+            <view class="account-info">
+                <text class="account-name">登录以同步车辆档案</text>
+                <text class="account-desc">常用油号、油耗设置可在多设备间同步；不登录也能正常使用</text>
+            </view>
+            <view class="login-btn {{loggingIn ? 'disabled' : ''}}" bindtap="onLogin">{{loggingIn ? '登录中' : '微信登录'}}</view>
+        </view>
+    </view>
+
+    <!-- 价税分离：占比做超大数字 -->
+    <view class="block">
+        <text class="block-title">一升油价里有多少税</text>
+        <view class="ratio-hero">
+            <text class="ratio-num">{{split.ratio}}</text>
+            <text class="ratio-unit">% · 税费占零售价</text>
+        </view>
+        <text class="ratio-sub">{{prices.gas92}} 元/升 92# 汽油价税分离（按当前挂牌价计算）</text>
+        <view class="tax-row" wx:for="{{taxRows}}" wx:key="name">
+            <text class="tax-name">{{item.name}}</text>
+            <text class="tax-value">{{item.value}} 元</text>
+        </view>
+        <text class="note">依据：财税〔2015〕11号、2019年第39号公告、城市维护建设税法、国发〔2011〕22号。增值税按价内 13/113 拆分。</text>
+    </view>
+
+    <!-- 可信度分层 -->
+    <view class="block">
+        <text class="block-title">三类结果的可信度</text>
+        <view class="level"><text class="bar official"></text><view class="level-body"><text class="level-name">当前挂牌价</text><text class="level-desc">官方数据 · 直接采集，不算</text></view></view>
+        <view class="level"><text class="bar estimate"></text><view class="level-body"><text class="level-name">调价幅度</text><text class="level-desc">规则测算 · 估算，非官方结论</text></view></view>
+        <view class="level"><text class="bar derived"></text><view class="level-body"><text class="level-name">调价后价格</text><text class="level-desc">推导值 · 预计，供参考</text></view></view>
+        <text class="note">三类结果分别标注，官方公告与自行测算严格分栏展示。</text>
+    </view>
+
+    <!-- 关于本版本 -->
+    <view class="block">
+        <text class="block-title">关于本版本</text>
+        <text class="about">云数据库版：价格 / 历史 / 调价周期从云数据库读取（带本地缓存与降级）。当前挂牌价为省级发改委公告价；12 月 10 日第 24 次调价搁浅未调，故仍执行 11 月 26 日 24 时起的价格。调价测算改用当日 Brent / WTI 外盘期货收盘价滚动估算，各页均标注行情截至日与本轮进度。登录后可跨设备同步车辆档案。</text>
+        <text wx:if="{{freshness.text}}" class="note">{{freshness.text}} · 来源 {{freshness.quoteSource}}</text>
+        <text class="note">国际原油行情来源：新浪财经外盘期货日线收盘价 (Brent OIL / WTI CL)。U.S. Energy Information Administration (EIA) API v2 现货日价仅在后台作交叉校验，未用于测算、未在本小程序展示。期货价不等同于发改委一揽子原油平均价格，调价幅度为自行测算结果，不代表任何数据提供方观点，相关机构未对本小程序背书或认可。</text>
+    </view>
+
+    <text class="disclaimer">估算仅供参考，不构成投资或交易建议，以国家发改委公告为准。</text>
+</view>

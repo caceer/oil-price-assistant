@@ -1,0 +1,96 @@
+<view class="page">
+    <!-- 顶部：小标签 + 大数字价格 -->
+    <view class="masthead">
+        <view class="kicker-row">
+            <picker mode="selector" range="{{provinceOptions}}" value="{{provinceIndex}}" bindchange="onProvinceChange">
+                <view class="kicker-pick">{{main.name}} · {{province}}<text class="kicker-caret">▾</text></view>
+            </picker>
+            <text wx:if="{{sourceLabel}}" class="source-badge">{{sourceLabel}}</text>
+        </view>
+        <text wx:if="{{freshness.text}}" class="freshness">{{freshness.text}}</text>
+        <view class="price-hero">
+            <text class="price-int">{{mainInt}}</text>
+            <text class="price-dec">.{{mainDec}}</text>
+            <text class="price-unit">元 / 升</text>
+        </view>
+        <view class="price-meta">
+            <view class="change {{isFlat ? 'flat' : (isDown ? 'down' : 'up')}}">
+                <text class="change-arrow">{{isFlat ? '—' : (isDown ? '↓' : '↑')}}</text>
+                <text>{{isFlat ? '持平' : changeAbs}}</text>
+                <text class="change-pct">{{isFlat ? '' : ('(' + changePctAbs + '%)')}}</text>
+            </view>
+            <text class="trend-text">{{trendText}}</text>
+        </view>
+    </view>
+
+    <!-- 国际油价真实历史折线：Brent/WTI 可切，7/30/90天、1年可切 -->
+    <view class="quote-block">
+        <view class="quote-head">
+            <text class="section-title">国际油价</text>
+            <view class="quote-tabs">
+                <text wx:for="{{quoteSeriesList}}" wx:key="key" data-index="{{index}}" bindtap="onQuoteSeriesChange"
+                      class="quote-tab {{quoteSeriesIndex === index ? 'active' : ''}}">{{item.label}}</text>
+            </view>
+        </view>
+        <view class="quote-price-row">
+            <text class="quote-price">{{quotePrice}}</text>
+            <text class="quote-unit">美元/桶</text>
+            <text wx:if="{{quoteHasData}}" class="quote-change {{quoteIsFlat ? 'flat' : (quoteIsDown ? 'down' : 'up')}}">
+                {{quoteIsFlat ? '—' : quoteChange}} {{quoteIsFlat ? '' : ('(' + quoteChangePct + '%)')}}
+            </text>
+        </view>
+        <view wx:if="{{quoteHasData}}" class="spark" style="height:{{spark.H}}rpx;">
+            <view wx:for="{{spark.segs}}" wx:key="index" class="spark-line {{quoteIsFlat ? 'flat' : (quoteIsDown ? 'down' : 'up')}}"
+                  style="left:{{item.left}}rpx;top:{{item.top}}rpx;width:{{item.width}}rpx;transform:rotate({{item.angle}}deg);"></view>
+            <view wx:for="{{spark.dots}}" wx:key="index" class="spark-dot {{quoteIsFlat ? 'flat' : (quoteIsDown ? 'down' : 'up')}}"
+                  style="left:{{item.x}}rpx;top:{{item.y}}rpx;"></view>
+        </view>
+        <view wx:else class="quote-empty">国际油价历史加载中…</view>
+        <view class="spark-axis"><text>{{quoteStartLabel}}</text><text>数据截至 {{quoteUpdatedAt}}</text><text>{{quoteEndLabel}}</text></view>
+        <view class="quote-ranges">
+            <text wx:for="{{quoteRanges}}" wx:key="key" data-index="{{index}}" bindtap="onQuoteRangeChange"
+                  class="quote-range {{quoteRangeIndex === index ? 'active' : ''}}">{{item.label}}</text>
+        </view>
+    </view>
+
+    <!-- 其他标号：弱化展示 -->
+    <view class="others">
+        <text class="others-label">其他标号</text>
+        <view class="others-list">
+            <view wx:for="{{others}}" wx:key="key" class="other-item" data-key="{{item.key}}" bindtap="switchGrade">
+                <text class="other-name">{{item.label}}</text>
+                <text class="other-price">{{item.price}}</text>
+                <text wx:if="{{item.fav}}" class="other-fav">常加</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 调价窗口 -->
+    <view class="cycle">
+        <view class="cycle-head">
+            <text class="section-title">调价窗口</text>
+            <text class="cycle-tag {{adjust.direction}}">{{adjust.text}}</text>
+        </view>
+        <view class="cycle-main">
+            <text class="cycle-value {{adjust.direction}}">{{adjust.perTon > 0 ? '+' : ''}}{{adjust.perTon}} <text class="cycle-unit">元/吨</text></text>
+            <text class="cycle-date">{{cycle.nextDate}} 24时生效</text>
+        </view>
+        <view class="progress-track"><view class="progress-fill" style="width:{{progressPercent}}%"></view></view>
+        <text class="cycle-foot">第 {{cycle.dayIndex}}/{{cycle.totalDays}} 个工作日 · 折合 {{adjust.perLiter > 0 ? '+' : ''}}{{adjust.perLiter}} 元/升（估算）</text>
+        <text wx:if="{{freshness.incomplete}}" class="cycle-foot">本轮行情未走完，预计幅度会继续变化</text>
+        <text wx:if="{{freshness.updatedAtText}}" class="cycle-foot">{{freshness.updatedAtText}} · 下拉可刷新</text>
+        <text wx:if="{{freshness.liveText}}" class="cycle-foot">{{freshness.liveText}} · 盘中参考</text>
+        <text wx:if="{{freshness.estimateText}}" class="cycle-foot">{{freshness.estimateText}}</text>
+    </view>
+
+    <!-- 加油建议：文字入口 -->
+    <view class="decision-entry" bindtap="goDecision">
+        <view class="decision-left">
+            <text class="decision-label">加油建议</text>
+            <text class="decision-action">{{decision.action}}</text>
+        </view>
+        <text class="decision-arrow">→</text>
+    </view>
+
+    <text class="disclaimer">挂牌价取自省级发改委公告；国际油价折线为 Brent / WTI 外盘期货真实日线收盘价（新浪财经），调价测算基于其推算，仅供参考，以国家发改委公告为准。</text>
+</view>

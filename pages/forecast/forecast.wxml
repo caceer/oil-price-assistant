@@ -1,0 +1,52 @@
+<view class="page">
+    <!-- 顶部：小标签 + 超大测算结果 -->
+    <view class="masthead">
+        <view class="kicker-row"><text class="kicker">调价测算 · 估算</text><text wx:if="{{sourceLabel}}" class="source-badge">{{sourceLabel}}</text></view>
+        <text wx:if="{{freshness.text}}" class="freshness">{{freshness.text}}</text>
+        <text wx:if="{{freshness.liveText}}" class="live-line">{{freshness.liveText}} · 盘中参考</text>
+        <text wx:if="{{freshness.estimateText}}" class="live-line">{{freshness.estimateText}}</text>
+        <view class="result-hero">
+            <text class="result-sign {{adjust.direction}}">{{adjust.perTon > 0 ? '+' : (adjust.perTon < 0 ? '−' : '')}}</text>
+            <text class="result-num {{adjust.direction}}">{{adjust.absPerTon}}</text>
+            <text class="result-unit">元 / 吨</text>
+        </view>
+        <view class="result-meta">
+            <text class="dir-tag {{adjust.direction}}">{{adjust.text}}</text>
+            <text class="result-sub">折合 {{adjust.perLiter > 0 ? '+' : ''}}{{adjust.perLiter}} 元/升 · 第 {{cycle.dayIndex}}/{{cycle.totalDays}} 个工作日</text>
+        </view>
+        <view wx:if="{{adjust.regulated}}" class="inline-notice">当前处于政策调控区间，测算暂停，以官方公告为准。</view>
+        <view wx:if="{{adjust.belowThreshold}}" class="inline-notice">未达 50 元/吨调价门槛，{{adjust.text}}，{{adjust.carryOver}} 元/吨已并入下轮。</view>
+        <view wx:if="{{freshness.incomplete}}" class="inline-notice">本轮仅第 {{cycle.dayIndex}}/{{cycle.totalDays}} 个工作日，行情数据不完整，此处为滚动估算，窗口临近时幅度会继续变化。</view>
+    </view>
+
+    <!-- 计算口径 -->
+    <view class="block">
+        <text class="block-title">计算口径</text>
+        <view class="formula-list">
+            <text class="formula">r_b = (本轮N日均价 − 上轮同长度均价) / 上轮均价</text>
+            <text class="formula">当日收盘价未出时用实时价预估，只替换今天这一条</text>
+            <text class="formula">r = w·r_b + (1−w)·r_w　Brent / WTI 加权</text>
+            <text class="formula">Δ = k × r × 100 + 上轮未调余额</text>
+            <text class="formula">每升变动 = Δ / {{literPerTon}}</text>
+        </view>
+        <view class="param-row"><text class="param-key">Brent 变化率</text><text class="param-val">{{rBrentText}}</text></view>
+        <view class="param-row"><text class="param-key">WTI 变化率</text><text class="param-val">{{rWtiText}}</text></view>
+        <view class="param-row"><text class="param-key">Brent 权重 w</text><text class="param-val">{{weightText}}</text></view>
+        <view class="param-row"><text class="param-key">加权变化率 r</text><text class="param-val">{{cycle.changeRate}} · {{cycle.changeRate < 0 ? '跌' : '涨'}}</text></view>
+        <view class="param-row"><text class="param-key">敏感度 k</text><text class="param-val">{{kValue}} 元/吨 / 1%</text></view>
+        <view class="param-row"><text class="param-key">升吨系数</text><text class="param-val">{{literPerTon}} 升/吨</text></view>
+        <text class="note">行情来源：{{freshness.quoteSource}}。k 暂沿用现货口径的历史回归值，换用期货口径后需重新校准；发改委未公开一揽子原油品种与权重，本页为代理估算。</text>
+    </view>
+
+    <!-- 官方公告：与测算严格分栏 -->
+    <view class="block official">
+        <text class="block-title">官方公告</text>
+        <text class="official-label">以国家发改委正式发布为准</text>
+        <text class="notice-title">{{notice.title}}</text>
+        <text class="notice-meta">{{notice.date}} · {{notice.source}}</text>
+        <text class="notice-body">{{notice.line}}</text>
+        <text wx:if="{{notice.summary}}" class="note">{{notice.summary}}</text>
+    </view>
+
+    <text class="disclaimer">本页「调价测算」基于外盘期货收盘价自行估算，与上方官方公告严格分栏。期货价不等同于发改委一揽子原油平均价格，估算仅供参考，最终以国家发展和改革委员会正式公告为准。</text>
+</view>

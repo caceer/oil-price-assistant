@@ -1,0 +1,108 @@
+/* 与首页同一套语言：单一主色、细线分隔、字重分层、无渐变/阴影/圆角卡片堆叠 */
+.page { box-sizing: border-box; min-height: 100vh; padding: 56rpx 40rpx 80rpx; background: #ffffff; color: #1b2431; }
+
+/* 顶部 */
+.masthead { margin-bottom: 8rpx; }
+.kicker { display: block; font-size: 22rpx; font-weight: 600; letter-spacing: 3rpx; color: #8994a3; }
+.kicker-row { display: flex; align-items: center; justify-content: space-between; }
+.source-badge { padding: 4rpx 14rpx; border: 2rpx solid #e3e8ef; border-radius: 20rpx; font-size: 20rpx; color: #8994a3; }
+.title { display: block; margin-top: 24rpx; font-size: 52rpx; font-weight: 800; letter-spacing: -1rpx; line-height: 1.2; color: #16213a; }
+.subtitle { display: block; margin-top: 16rpx; font-size: 24rpx; line-height: 1.6; color: #8994a3; }
+
+/* 通用区块 */
+.block { margin-top: 56rpx; padding-top: 36rpx; border-top: 2rpx solid #eef1f5; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; }
+.block-title { display: block; font-size: 22rpx; font-weight: 600; letter-spacing: 3rpx; color: #a9b1bc; }
+.hint { font-size: 22rpx; color: #a9b1bc; }
+
+/* 油品标号：横排、下划线选中 */
+.grade-row { display: flex; margin-top: 24rpx; }
+.grade-item { flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 16rpx 0 20rpx; border-bottom: 3rpx solid #eef1f5; }
+.grade-item.on { border-bottom-color: #16213a; }
+.g-label { font-size: 34rpx; font-weight: 700; color: #8994a3; }
+.grade-item.on .g-label { color: #16213a; }
+.g-price { margin-top: 8rpx; font-size: 22rpx; color: #a9b1bc; }
+.grade-item.on .g-price { color: #4a5566; font-weight: 600; }
+.g-fav { position: absolute; top: 12rpx; right: 12rpx; font-size: 18rpx; color: #16213a; }
+.text-button { display: inline-block; margin-top: 24rpx; padding: 14rpx 24rpx; border: 2rpx solid #16213a; border-radius: 8rpx; font-size: 24rpx; color: #16213a; }
+.text-button.done { border-color: #eef1f5; color: #8994a3; }
+
+/* 场景：横排小标签 */
+.scene-row { display: flex; margin-top: 24rpx; }
+.scene-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 16rpx 4rpx; border-bottom: 3rpx solid #eef1f5; }
+.scene-item.on { border-bottom-color: #16213a; }
+.s-label { font-size: 24rpx; font-weight: 600; color: #8994a3; }
+.scene-item.on .s-label { color: #16213a; }
+.s-km { margin-top: 6rpx; font-size: 20rpx; color: #a9b1bc; }
+.scene-item.on .s-km { color: #4a5566; }
+
+.slider-head { display: flex; align-items: baseline; justify-content: space-between; margin-top: 32rpx; }
+.slider-cap { font-size: 24rpx; color: #7c8796; }
+.slider-value { font-size: 36rpx; font-weight: 700; color: #16213a; }
+.km-slider { margin: 8rpx 0 0; }
+
+/* 续航对比 */
+.range-compare { display: flex; align-items: center; justify-content: space-between; margin-top: 20rpx; padding-top: 28rpx; border-top: 2rpx solid #eef1f5; }
+.rc-item { display: flex; flex-direction: column; align-items: flex-start; }
+.rc-num { font-size: 52rpx; font-weight: 800; line-height: 1; color: #16213a; }
+.rc-label { margin-top: 8rpx; font-size: 20rpx; color: #a9b1bc; }
+.rc-vs { font-size: 36rpx; font-weight: 700; }
+.rc-vs.ok { color: #1f9d6b; }
+.rc-vs.bad { color: #d23f3f; }
+.range-note { display: block; margin-top: 18rpx; font-size: 24rpx; font-weight: 600; }
+.range-note.ok { color: #1f9d6b; }
+.range-note.bad { color: #d23f3f; }
+
+/* 两个价格点 */
+.price-points { display: flex; align-items: center; margin-top: 24rpx; }
+.pp-side { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.pp-cap { font-size: 22rpx; color: #8994a3; }
+.pp-price { margin-top: 12rpx; font-size: 56rpx; font-weight: 800; line-height: 1; letter-spacing: -1rpx; color: #16213a; }
+.pp-mid { display: flex; flex-direction: column; align-items: center; width: 130rpx; }
+.pp-arrow { font-size: 40rpx; color: #a9b1bc; }
+.pp-delta { margin-top: 6rpx; padding: 4rpx 12rpx; border-radius: 6rpx; font-size: 20rpx; background: #f1f3f6; color: #7c8796; }
+.pp-delta.down { background: #e9f6f0; color: #1f9d6b; }
+.pp-delta.up { background: #fbecec; color: #d23f3f; }
+
+/* 差价：超大数字重点 */
+.diff-block { padding-top: 40rpx; }
+.diff-hero { display: flex; align-items: baseline; margin-top: 16rpx; line-height: 1; }
+.diff-currency { font-size: 56rpx; font-weight: 700; color: #16213a; }
+.diff-num { font-size: 132rpx; font-weight: 800; letter-spacing: -4rpx; color: #16213a; }
+.diff-verdict { display: block; margin-top: 12rpx; font-size: 30rpx; font-weight: 700; }
+.diff-verdict.wait { color: #1f9d6b; }
+.diff-verdict.now { color: #d23f3f; }
+.diff-verdict.flat { color: #7c8796; }
+
+/* A/B 方案：细线分隔，不用卡片阴影 */
+.plan { margin-top: 32rpx; padding: 28rpx 0 0; border-top: 4rpx solid #16213a; }
+.plan.recommended { border-top-color: #1f9d6b; }
+.plan.blocked { opacity: 0.7; }
+.plan-head { display: flex; align-items: center; flex-wrap: wrap; }
+.plan-name { font-size: 32rpx; font-weight: 700; color: #16213a; }
+.tag { margin-left: 16rpx; padding: 4rpx 14rpx; border-radius: 6rpx; background: #eef1f5; font-size: 20rpx; color: #7c8796; }
+.recommended .tag { background: #e9f6f0; color: #1f9d6b; }
+.tag.picked-tag { background: #16213a; color: #ffffff; }
+.plan-figure { display: flex; align-items: baseline; margin-top: 20rpx; line-height: 1; }
+.pf-num { font-size: 72rpx; font-weight: 800; letter-spacing: -2rpx; color: #16213a; }
+.pf-unit { margin-left: 14rpx; font-size: 22rpx; color: #8994a3; }
+.plan-stats { display: flex; flex-direction: column; margin-top: 14rpx; }
+.plan-stats text { font-size: 23rpx; line-height: 1.6; color: #7c8796; }
+.pro { display: block; margin-top: 16rpx; font-size: 24rpx; line-height: 1.5; color: #1f9d6b; }
+.con { display: block; margin-top: 6rpx; font-size: 24rpx; line-height: 1.5; color: #d23f3f; }
+.plan-action { margin-top: 24rpx; padding: 22rpx 0; border: 2rpx solid #16213a; border-radius: 8rpx; text-align: center; font-size: 26rpx; font-weight: 600; color: #16213a; }
+.plan-action.chosen { background: #16213a; color: #ffffff; }
+.plan-action.disabled { border-color: #eef1f5; color: #b3bac4; }
+.chosen-tip { display: block; margin-top: 24rpx; font-size: 22rpx; color: #8994a3; text-align: center; }
+
+/* 参考建议与说明 */
+.advice { display: block; margin-top: 24rpx; font-size: 28rpx; font-weight: 600; line-height: 1.7; color: #16213a; }
+.note { display: block; margin-top: 16rpx; font-size: 21rpx; line-height: 1.7; color: #a9b1bc; }
+
+/* 车辆参数 */
+.field { display: flex; align-items: center; justify-content: space-between; padding: 18rpx 0; border-bottom: 2rpx solid #f2f4f7; }
+.field-label { font-size: 26rpx; color: #4a5566; }
+.field-input { width: 200rpx; padding: 10rpx 0; border: none; border-bottom: 2rpx solid #16213a; font-size: 26rpx; text-align: right; color: #16213a; }
+.save-button { margin-top: 28rpx; padding: 22rpx 0; border: 2rpx solid #16213a; border-radius: 8rpx; text-align: center; font-size: 26rpx; font-weight: 600; color: #16213a; }
+
+.disclaimer { display: block; margin-top: 56rpx; font-size: 20rpx; line-height: 1.7; color: #b3bac4; }

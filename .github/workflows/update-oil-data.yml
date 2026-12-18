@@ -1,0 +1,66 @@
+name: Update oil data
+
+# 工作日北京时间 08:00–23:30（UTC 00:00–15:30）每 30 分钟采集一次并直写云端。
+# 链路：新浪外盘期货日线 + 实时报价 → 幂等比对 → 匿名 REST INSERT market_quote → 小程序读最新一条。
+# 云端 market_quote 只追加（anon 仅 SELECT/INSERT），因此 CI 不需要数据库管理凭据，也无需人工导入 SQL。
+on:
+  schedule:
+    - cron: '0,30 0-15 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: oil-quote-push
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Collect and push quote to cloud
+        env:
+          # 下一轮调价窗口日 YYYY-MM-DD。默认内置当前窗口；新窗口公布后在仓库 Variables 覆盖，或直接改这里。
+          NEXT_ADJUST_DATE: ${{ vars.NEXT_ADJUST_DATE || '2026-12-24' }}
+          # 可选：公开访问密钥（非机密，未设置时脚本使用前端同源的内置值）
+          CLOUD_PUBLISHABLE_KEY: ${{ secrets.CLOUD_PUBLISHABLE_KEY }}
+          # 可选：EIA 现货日价仅用于交叉校验日志，不参与测算
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          # 可选：期货口径 k 校准值、Brent 权重
+          K_SENSITIVITY: ${{ vars.K_SENSITIVITY }}
+          WEIGHT_BRENT: ${{ vars.WEIGHT_BRENT }}
+        run: |
+          if [ -z "$NEXT_ADJUST_DATE" ]; then
+            echo "::error::请先设置仓库 Variables 的 NEXT_ADJUST_DATE（下一轮调价窗口日）"
+            exit 1
+          fi
+          node scripts/update-oil-data.js --push
+
+      - name: Sync historical daily closes (once daily at 00:30 UTC / 08:30 Beijing)
+        env:
+          CLOUD_PUBLISHABLE_KEY: ${{ secrets.CLOUD_PUBLISHABLE_KEY }}
+        run: |
+          # 本工作流每 30 分钟触发；仅在 UTC 00:30 那一档同步历史，避免重复拉取
+          if [ "$(date -u +%H%M)" = "0030" ]; then
+            node scripts/update-quote-history.js
+          else
+            echo "非每日历史同步档，跳过。"
+          fi
+
+      - name: Upload backup SQL
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oil-sql-${{ github.run_number }}
+          path: scripts/output/*.sql
+          retention-days: 7
+
+      - name: Summary
+        run: |
+          echo "### 采集完成" >> $GITHUB_STEP_SUMMARY
+          echo "行情已自动写入云端 market_quote，小程序打开即读取最新一条，无需人工导入。" >> $GITHUB_STEP_SUMMARY
+          echo "SQL 产物仅作离线备份；挂牌价仍须按省级发改委公告人工维护。" >> $GITHUB_STEP_SUMMARY
+          echo "每次新调价窗口公布后，请更新仓库 Variables 的 NEXT_ADJUST_DATE。" >> $GITHUB_STEP_SUMMARY

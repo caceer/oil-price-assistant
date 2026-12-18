@@ -1,0 +1,90 @@
+/* 设计原则：单一主色、无渐变/毛玻璃/多重阴影、字重与间距分层、留白充足 */
+.page { box-sizing: border-box; min-height: 100vh; padding: 56rpx 40rpx 80rpx; background: #ffffff; color: #1b2431; }
+
+/* 顶部：小标签 + 超大价格 */
+.masthead { margin-bottom: 40rpx; }
+.kicker { display: block; font-size: 22rpx; font-weight: 600; letter-spacing: 3rpx; color: #8994a3; }
+.kicker-row { display: flex; align-items: center; justify-content: space-between; }
+.source-badge { padding: 4rpx 14rpx; border: 2rpx solid #e3e8ef; border-radius: 20rpx; font-size: 20rpx; color: #8994a3; }
+.freshness { display: block; margin-top: 14rpx; font-size: 21rpx; color: #a9b1bc; }
+.kicker-pick { display: inline-flex; align-items: center; gap: 10rpx; font-size: 22rpx; font-weight: 600; letter-spacing: 3rpx; color: #8994a3; }
+.kicker-caret { font-size: 20rpx; color: #16213a; }
+.price-hero { display: flex; align-items: baseline; margin-top: 28rpx; line-height: 1; }
+.price-int { font-size: 148rpx; font-weight: 800; letter-spacing: -4rpx; color: #16213a; }
+.price-dec { font-size: 74rpx; font-weight: 700; color: #16213a; }
+.price-unit { margin-left: 20rpx; font-size: 26rpx; font-weight: 500; color: #8994a3; }
+.price-meta { display: flex; align-items: center; margin-top: 24rpx; }
+.change { display: flex; align-items: baseline; font-size: 30rpx; font-weight: 700; }
+.change.down { color: #1f9d6b; }
+.change.up { color: #d23f3f; }
+.change.flat { color: #7c8796; }
+.change-arrow { margin-right: 8rpx; font-size: 30rpx; }
+.change-pct { margin-left: 8rpx; font-size: 24rpx; font-weight: 500; }
+.trend-text { margin-left: 28rpx; font-size: 24rpx; color: #8994a3; }
+
+/* 国际油价历史区块：真实日线 + 品种/范围切换 */
+.quote-block { margin-top: 56rpx; padding-top: 36rpx; border-top: 2rpx solid #eef1f5; }
+.quote-head { display: flex; align-items: center; justify-content: space-between; }
+.quote-tabs { display: flex; gap: 24rpx; }
+.quote-tab { font-size: 22rpx; color: #a9b1bc; }
+.quote-tab.active { color: #16213a; font-weight: 600; }
+.quote-price-row { display: flex; align-items: baseline; margin-top: 20rpx; }
+.quote-price { font-size: 60rpx; font-weight: 700; line-height: 1; color: #16213a; }
+.quote-unit { margin-left: 12rpx; font-size: 22rpx; color: #8994a3; }
+.quote-change { margin-left: 20rpx; font-size: 26rpx; font-weight: 600; }
+.quote-change.down { color: #1f9d6b; }
+.quote-change.up { color: #d23f3f; }
+.quote-change.flat { color: #7c8796; }
+.quote-empty { margin-top: 48rpx; font-size: 24rpx; color: #a9b1bc; }
+.quote-ranges { display: flex; gap: 16rpx; margin-top: 28rpx; }
+.quote-range { padding: 8rpx 20rpx; border: 2rpx solid #e3e8ef; border-radius: 20rpx; font-size: 20rpx; color: #8994a3; }
+.quote-range.active { border-color: #16213a; color: #16213a; font-weight: 600; }
+
+/* 简约折线：单一主色细线，无填充无阴影 */
+.spark { position: relative; box-sizing: border-box; width: 100%; margin-top: 40rpx; border-bottom: 2rpx solid #eef1f5; }
+.spark-line { position: absolute; height: 3rpx; border-radius: 2rpx; transform-origin: 0 50%; background: #16213a; }
+.spark-line.down { background: #1f9d6b; }
+.spark-line.up { background: #d23f3f; }
+.spark-line.flat { background: #7c8796; }
+.spark-dot { position: absolute; width: 8rpx; height: 8rpx; border-radius: 50%; background: #16213a; }
+.spark-dot.down { background: #1f9d6b; }
+.spark-dot.up { background: #d23f3f; }
+.spark-dot.flat { background: #7c8796; }
+.spark-axis { display: flex; justify-content: space-between; margin-top: 16rpx; font-size: 20rpx; color: #a9b1bc; }
+
+/* 其他标号：弱化 */
+.others { margin-top: 56rpx; padding-top: 36rpx; border-top: 2rpx solid #eef1f5; }
+.others-label { display: block; font-size: 22rpx; font-weight: 600; letter-spacing: 2rpx; color: #a9b1bc; }
+.others-list { display: flex; margin-top: 24rpx; }
+.other-item { flex: 1; display: flex; flex-direction: column; position: relative; }
+.other-name { font-size: 24rpx; color: #8994a3; }
+.other-price { margin-top: 8rpx; font-size: 34rpx; font-weight: 600; color: #4a5566; }
+.other-fav { position: absolute; top: -4rpx; right: 16rpx; font-size: 18rpx; color: #16213a; }
+
+/* 调价窗口 */
+.cycle { margin-top: 56rpx; padding-top: 36rpx; border-top: 2rpx solid #eef1f5; }
+.cycle-head { display: flex; align-items: baseline; justify-content: space-between; }
+.section-title { font-size: 22rpx; font-weight: 600; letter-spacing: 2rpx; color: #a9b1bc; }
+.cycle-tag { font-size: 22rpx; font-weight: 600; }
+.cycle-tag.down { color: #1f9d6b; }
+.cycle-tag.up { color: #d23f3f; }
+.cycle-tag.hold { color: #7c8796; }
+.cycle-main { display: flex; align-items: baseline; justify-content: space-between; margin-top: 20rpx; }
+.cycle-value { font-size: 46rpx; font-weight: 700; color: #16213a; }
+.cycle-value.down { color: #1f9d6b; }
+.cycle-value.up { color: #d23f3f; }
+.cycle-value.hold { color: #7c8796; }
+.cycle-unit { font-size: 24rpx; font-weight: 500; color: #8994a3; }
+.cycle-date { font-size: 24rpx; color: #8994a3; }
+.progress-track { height: 6rpx; margin-top: 24rpx; background: #eef1f5; border-radius: 3rpx; overflow: hidden; }
+.progress-fill { height: 100%; background: #16213a; }
+.cycle-foot { display: block; margin-top: 16rpx; font-size: 22rpx; color: #a9b1bc; }
+
+/* 加油建议入口 */
+.decision-entry { display: flex; align-items: center; justify-content: space-between; margin-top: 56rpx; padding-top: 36rpx; border-top: 2rpx solid #eef1f5; }
+.decision-left { display: flex; flex-direction: column; }
+.decision-label { font-size: 22rpx; font-weight: 600; letter-spacing: 2rpx; color: #a9b1bc; }
+.decision-action { margin-top: 12rpx; font-size: 34rpx; font-weight: 700; color: #16213a; }
+.decision-arrow { font-size: 40rpx; color: #16213a; }
+
+.disclaimer { display: block; margin-top: 56rpx; font-size: 20rpx; line-height: 1.6; color: #b3bac4; }

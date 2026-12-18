@@ -1,0 +1,158 @@
+<view class="page">
+    <!-- 顶部 -->
+    <view class="masthead">
+        <view class="kicker-row"><text class="kicker">加油时机 · 双方案对比</text><text wx:if="{{sourceLabel}}" class="source-badge">{{sourceLabel}}</text></view>
+        <text class="title">现在加，还是等调价？</text>
+        <text class="subtitle">选油号、设里程，只比「现在」和「下次调价」两个价，决定权在你。</text>
+        <text wx:if="{{freshness.text}}" class="note">{{freshness.text}} · 调价后价格基于外盘期货收盘价滚动估算</text>
+    </view>
+
+    <!-- 油品标号 -->
+    <view class="block">
+        <view class="block-head">
+            <text class="block-title">常加标号</text>
+            <text class="hint">点选自动记住</text>
+        </view>
+        <view class="grade-row">
+            <view wx:for="{{grades}}" wx:key="key"
+                  class="grade-item {{gradeKey == item.key ? 'on' : ''}}"
+                  data-key="{{item.key}}" bindtap="chooseGrade">
+                <text class="g-label">{{item.label}}</text>
+                <text class="g-price">{{item.price}}</text>
+                <text wx:if="{{favoriteGrade == item.key}}" class="g-fav">常加</text>
+            </view>
+        </view>
+        <view class="text-button {{favoriteGrade == gradeKey ? 'done' : ''}}" bindtap="setFavorite">
+            {{favoriteGrade == gradeKey ? '✓ 已记住常加 ' + plan.grade.label : '把 ' + plan.grade.label + ' 设为常加'}}
+        </view>
+    </view>
+
+    <!-- 里程设置 -->
+    <view class="block">
+        <view class="block-head">
+            <text class="block-title">调价前要开多少</text>
+            <text class="hint">距调价 {{plan.days}} 天</text>
+        </view>
+        <view class="scene-row">
+            <view wx:for="{{scenes}}" wx:key="key"
+                  class="scene-item {{sceneKey == item.key ? 'on' : ''}}"
+                  data-key="{{item.key}}" bindtap="applyScene">
+                <text class="s-label">{{item.label}}</text>
+                <text class="s-km">≈{{item.km}}km</text>
+            </view>
+        </view>
+        <view class="slider-head">
+            <text class="slider-cap">自定义里程</text>
+            <text class="slider-value">{{plan.planKm}} km</text>
+        </view>
+        <slider class="km-slider" min="0" max="800" step="10" value="{{plan.planKm}}"
+                activeColor="#16213a" block-color="#16213a" bindchange="onKmSlider" />
+        <view class="range-compare">
+            <view class="rc-item"><text class="rc-num">{{plan.range}}</text><text class="rc-label">当前续航 km</text></view>
+            <text class="rc-vs {{plan.canWait ? 'ok' : 'bad'}}">{{plan.canWait ? '≥' : '<'}}</text>
+            <view class="rc-item"><text class="rc-num">{{plan.needKm}}</text><text class="rc-label">需跑(含余量) km</text></view>
+        </view>
+        <text class="range-note {{plan.canWait ? 'ok' : 'bad'}}">{{plan.canWait ? '续航充足，可以等到调价后' : '续航吃紧，等待有抛锚风险'}}</text>
+    </view>
+
+    <!-- 两个价格点：白底细线，不用深色块 -->
+    <view class="block">
+        <text class="block-title">只看两个价 · {{plan.grade.label}}</text>
+        <view class="price-points">
+            <view class="pp-side">
+                <text class="pp-cap">现在加</text>
+                <text class="pp-price">¥{{plan.priceNow}}</text>
+            </view>
+            <view class="pp-mid {{plan.direction}}">
+                <text class="pp-arrow">→</text>
+                <text class="pp-delta">{{plan.direction == 'up' ? '涨' : plan.direction == 'down' ? '跌' : '平'}} {{plan.direction == 'flat' ? '' : plan.perLiterAbs}}</text>
+            </view>
+            <view class="pp-side">
+                <text class="pp-cap">{{plan.days}}天后调价(预计)</text>
+                <text class="pp-price">{{plan.priceNext}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 差价：超大数字重点 -->
+    <view class="block diff-block">
+        <text class="block-title">同样加满 {{plan.topUp}} 升 · 每箱差价</text>
+        <view class="diff-hero">
+            <text class="diff-currency">¥</text>
+            <text class="diff-num">{{plan.diffAbs}}</text>
+        </view>
+        <text class="diff-verdict {{plan.cheaper}}">{{plan.cheaper == 'wait' ? '等调价后加油更省' : plan.cheaper == 'now' ? '现在加油更省' : '两者差价很小'}}</text>
+    </view>
+
+    <!-- A/B 双方案 -->
+    <view class="block">
+        <text class="block-title">两个方案 · 自己选</text>
+
+        <view class="plan {{plan.suggest == 'now' ? 'recommended' : ''}} {{chosen == 'now' ? 'picked' : ''}}">
+            <view class="plan-head">
+                <text class="plan-name">A · 现在加满</text>
+                <text wx:if="{{plan.suggest == 'now'}}" class="tag">参考推荐</text>
+                <text wx:if="{{chosen == 'now'}}" class="tag picked-tag">已选</text>
+            </view>
+            <view class="plan-figure">
+                <text class="pf-num">{{plan.planNow.cost}}</text>
+                <text class="pf-unit">元 · 本次支出</text>
+            </view>
+            <view class="plan-stats">
+                <text>加 {{plan.planNow.addLiters}} 升 · 单价 ¥{{plan.planNow.unitPrice}}</text>
+                <text>随时可加，无需等待调价</text>
+            </view>
+            <text class="pro">＋ {{plan.planNow.pro}}</text>
+            <text class="con">－ {{plan.planNow.con}}</text>
+            <view class="plan-action {{chosen == 'now' ? 'chosen' : ''}}" data-key="now" bindtap="choosePlan">
+                {{chosen == 'now' ? '✓ 已选择现在加' : '我选现在加'}}
+            </view>
+        </view>
+
+        <view class="plan {{plan.suggest == 'wait' ? 'recommended' : ''}} {{chosen == 'wait' ? 'picked' : ''}} {{plan.planWait.feasible ? '' : 'blocked'}}">
+            <view class="plan-head">
+                <text class="plan-name">B · 等调价后加</text>
+                <text wx:if="{{plan.suggest == 'wait'}}" class="tag">参考推荐</text>
+                <text wx:if="{{chosen == 'wait'}}" class="tag picked-tag">已选</text>
+            </view>
+            <view class="plan-figure">
+                <text class="pf-num">{{plan.planWait.cost}}</text>
+                <text class="pf-unit">元 · 本次支出</text>
+            </view>
+            <view class="plan-stats">
+                <text>加 {{plan.planWait.addLiters}} 升 · 单价 ¥{{plan.planWait.unitPrice}}</text>
+                <text>{{plan.planWait.feasible ? '按计划出行即可等到调价' : '当前续航无法撑到调价日'}}</text>
+            </view>
+            <text class="pro">＋ {{plan.planWait.pro}}</text>
+            <text class="con">－ {{plan.planWait.con}}</text>
+            <view class="plan-action {{chosen == 'wait' ? 'chosen' : ''}} {{plan.planWait.feasible ? '' : 'disabled'}}" data-key="wait" bindtap="choosePlan">
+                {{plan.planWait.feasible ? (chosen == 'wait' ? '✓ 已选择等调价' : '我选等调价') : '续航不足 · 暂不可选'}}
+            </view>
+        </view>
+
+        <text class="chosen-tip">{{chosen ? '已记录你的选择，调价当天按此执行即可。' : '对比后点选一个方案，决定权在你。'}}</text>
+    </view>
+
+    <!-- 参考建议 -->
+    <view class="block">
+        <text class="block-title">参考建议</text>
+        <text class="advice">{{plan.suggestReason}}</text>
+        <text class="note">差价按「同样加满 {{plan.topUp}} 升」统一口径计算，只比较当前价与下一次调价窗口价，不涉及更远期预测。调价幅度为估算，以发改委公告为准。</text>
+    </view>
+
+    <!-- 车辆参数 -->
+    <view class="block">
+        <view class="block-head">
+            <text class="block-title">车辆参数</text>
+            <text class="hint">改动后自动重算</text>
+        </view>
+        <view class="field"><text class="field-label">油箱容量 (L)</text><input class="field-input" type="number" value="{{form.tankCapacity}}" data-key="tankCapacity" bindinput="onInput" /></view>
+        <view class="field"><text class="field-label">当前油量 (L)</text><input class="field-input" type="number" value="{{form.fuelNow}}" data-key="fuelNow" bindinput="onInput" /></view>
+        <view class="field"><text class="field-label">百公里油耗 (L)</text><input class="field-input" type="number" value="{{form.consumption}}" data-key="consumption" bindinput="onInput" /></view>
+        <view class="field"><text class="field-label">日均里程 (km)</text><input class="field-input" type="number" value="{{form.dailyKm}}" data-key="dailyKm" bindinput="onInput" /></view>
+        <view class="field"><text class="field-label">安全余量 (km)</text><input class="field-input" type="number" value="{{form.reserve}}" data-key="reserve" bindinput="onInput" /></view>
+        <view class="save-button" bindtap="saveProfile">保存到车辆档案</view>
+    </view>
+
+    <text class="disclaimer">续航低于安全余量时，等待方案自动置为不可选。长途、高速、冬季或山区请把安全余量提到 150–200 km。调价幅度为估算、非官方结论，以加油站实际价格和国家发改委公告为准。</text>
+</view>

@@ -1,0 +1,16 @@
+/* 全局设计基线：单一主色、白底、无渐变/毛玻璃/多重阴影、靠字重与间距分层 */
+page {
+    min-height: 100%;
+    background: #ffffff;
+    color: #1b2431;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+/* 去掉小程序 button 默认圆角与边框，交由各页自定义 */
+button {
+    border-radius: 0;
+    background: transparent;
+}
+button::after {
+    border: none;
+}

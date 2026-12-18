@@ -1,0 +1,43 @@
+/* 与首页同一套设计语言：单一主色、细线分隔、字重分层、留白充足 */
+.page { box-sizing: border-box; min-height: 100vh; padding: 56rpx 40rpx 80rpx; background: #ffffff; color: #1b2431; }
+
+/* 顶部超大结果 */
+.masthead { margin-bottom: 16rpx; }
+.kicker { display: block; font-size: 22rpx; font-weight: 600; letter-spacing: 3rpx; color: #8994a3; }
+.kicker-row { display: flex; align-items: center; justify-content: space-between; }
+.source-badge { padding: 4rpx 14rpx; border: 2rpx solid #e3e8ef; border-radius: 20rpx; font-size: 20rpx; color: #8994a3; }
+.freshness { display: block; margin-top: 14rpx; font-size: 21rpx; color: #a9b1bc; }
+.live-line { display: block; margin-top: 8rpx; font-size: 21rpx; color: #8994a3; }
+.result-hero { display: flex; align-items: baseline; margin-top: 28rpx; line-height: 1; }
+.result-sign { font-size: 72rpx; font-weight: 700; color: #16213a; }
+.result-num { font-size: 128rpx; font-weight: 800; letter-spacing: -4rpx; color: #16213a; }
+.result-unit { margin-left: 18rpx; font-size: 26rpx; font-weight: 500; color: #8994a3; }
+.result-sign.down, .result-num.down { color: #1f9d6b; }
+.result-sign.up, .result-num.up { color: #d23f3f; }
+.result-sign.hold, .result-num.hold { color: #7c8796; }
+.result-meta { display: flex; align-items: center; flex-wrap: wrap; margin-top: 22rpx; }
+.dir-tag { padding: 6rpx 18rpx; border-radius: 6rpx; font-size: 24rpx; font-weight: 600; background: #f1f3f6; color: #7c8796; }
+.dir-tag.down { background: #e9f6f0; color: #1f9d6b; }
+.dir-tag.up { background: #fbecec; color: #d23f3f; }
+.result-sub { margin-left: 20rpx; font-size: 24rpx; color: #8994a3; }
+.inline-notice { display: block; margin-top: 20rpx; padding: 18rpx 20rpx; border-left: 4rpx solid #d9a441; background: #fbf8f0; font-size: 23rpx; line-height: 1.5; color: #8a6d1f; }
+
+/* 通用区块：细线分隔，不用卡片 */
+.block { margin-top: 56rpx; padding-top: 36rpx; border-top: 2rpx solid #eef1f5; }
+.block-title { display: block; font-size: 22rpx; font-weight: 600; letter-spacing: 3rpx; color: #a9b1bc; }
+
+/* 公式与参数 */
+.formula-list { margin-top: 24rpx; }
+.formula { display: block; padding: 14rpx 0 14rpx 20rpx; border-left: 3rpx solid #16213a; font-size: 25rpx; line-height: 1.5; color: #3a4557; font-family: "SF Mono", Menlo, Consolas, monospace; }
+.param-row { display: flex; align-items: baseline; justify-content: space-between; padding: 20rpx 0; border-bottom: 2rpx solid #f2f4f7; }
+.param-key { font-size: 26rpx; color: #7c8796; }
+.param-val { font-size: 28rpx; font-weight: 600; color: #16213a; }
+.note { display: block; margin-top: 24rpx; font-size: 21rpx; line-height: 1.7; color: #a9b1bc; }
+
+/* 官方公告 */
+.official .official-label { display: inline-block; margin-top: 18rpx; padding: 6rpx 16rpx; border: 2rpx solid #16213a; border-radius: 6rpx; font-size: 20rpx; font-weight: 600; color: #16213a; }
+.notice-title { display: block; margin-top: 24rpx; font-size: 30rpx; font-weight: 700; line-height: 1.4; color: #16213a; }
+.notice-meta { display: block; margin-top: 10rpx; font-size: 22rpx; color: #a9b1bc; }
+.notice-body { display: block; margin-top: 20rpx; font-size: 26rpx; line-height: 1.7; color: #4a5566; }
+
+.disclaimer { display: block; margin-top: 56rpx; font-size: 20rpx; line-height: 1.7; color: #b3bac4; }
